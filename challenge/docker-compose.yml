@@ -1,0 +1,10 @@
+services:
+  code-orange:
+    build:
+      context: .
+      args:
+        CTF_FLAG: ${CTF_FLAG}
+    container_name: code-orange-leonida-grid
+    ports:
+      - "5000:5000"
+    restart: unless-stopped

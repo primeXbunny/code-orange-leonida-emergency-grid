@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Storm Reports — LEAN{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Submit a Storm Report</h1>
+  <p class="tagline">Upload a photo of local storm damage or conditions to help field teams prioritize response.</p>
+
+  <form method="POST" enctype="multipart/form-data" class="overlay-form">
+    <label for="photo">Photo</label>
+    <input type="file" id="photo" name="photo" required>
+    <button class="btn-grid" type="submit">Submit Report</button>
+  </form>
+
+  {% if uploaded %}
+  <div class="callout-box">
+    Report received. Stored at <code>/uploads/{{ uploaded }}</code>.
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

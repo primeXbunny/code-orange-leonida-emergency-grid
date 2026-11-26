@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Radar — LEAN{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Regional Radar</h1>
+  <p class="tagline">Overlay a third-party storm-tracking feed alongside the official radar.</p>
+
+  <form class="overlay-form" onsubmit="loadOverlay(event)">
+    <label for="feedUrl">External radar feed URL</label>
+    <input type="text" id="feedUrl" name="url" placeholder="https://radar.partner-provider.example/overlay.png">
+    <button class="btn-grid" type="submit">Load Overlay</button>
+  </form>
+
+  <div class="radar-screen" id="radarScreen">
+    <span class="radar-placeholder">// no overlay loaded //</span>
+  </div>
+  <p class="hint-text">Internal network addresses are blocked by the feed proxy. Only external radar providers are permitted.</p>
+</section>
+<script>
+function loadOverlay(ev) {
+  ev.preventDefault();
+  const url = document.getElementById('feedUrl').value;
+  const screen = document.getElementById('radarScreen');
+  screen.innerHTML = '<span class="radar-placeholder">loading...</span>';
+  fetch('/radar/fetch?url=' + encodeURIComponent(url))
+    .then(r => r.text())
+    .then(t => { screen.innerHTML = '<pre class="radar-output"></pre>'; screen.querySelector('pre').textContent = t; })
+    .catch(e => { screen.innerHTML = '<span class="radar-placeholder">fetch error</span>'; });
+}
+</script>
+{% endblock %}

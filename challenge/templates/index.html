@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}LEAN — Leonida Emergency Alert Network{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">HURRICANE ANNETTE</h1>
+  <p class="hero-sub">Tracking active. Leonida coastal grid on emergency standby.</p>
+
+  <div class="status-panel">
+    <div class="status-row"><span>Grid status</span><strong class="warn">DEGRADED</strong></div>
+    <div class="status-row"><span>Public alert feed</span><strong class="ok">ONLINE</strong></div>
+    <div class="status-row"><span>Regional sync</span><strong class="warn">INTERMITTENT</strong></div>
+  </div>
+
+  <h2>Latest Bulletins</h2>
+  <ul class="bulletin-list">
+    {% for b in bulletins %}
+    <li><span class="b-time">{{ b.time }}</span> <span class="b-level b-{{ b.level|lower|replace(' ', '-') }}">{{ b.level }}</span> {{ b.text }}</li>
+    {% endfor %}
+  </ul>
+  <p><a href="/alerts">Full bulletin history &rarr;</a></p>
+</section>
+{% endblock %}

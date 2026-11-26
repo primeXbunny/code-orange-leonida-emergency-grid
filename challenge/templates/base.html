@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Leonida Emergency Alert Network{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="hazard-bar"></div>
+<header class="grid-header">
+  <a href="/" class="brand">
+    <span class="brand-mark">LEAN</span>
+    <span class="brand-sub">Leonida Emergency Alert Network</span>
+  </a>
+  <nav class="grid-nav">
+    <a href="/">Overview</a>
+    <a href="/alerts">Bulletins</a>
+    <a href="/radar">Radar</a>
+    <a href="/report">Storm Reports</a>
+    <a href="/diagnostics">Grid Diagnostics</a>
+  </nav>
+  <div class="status-badge">CODE ORANGE</div>
+</header>
+
+<main class="content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="grid-footer">
+  <p>Leonida Emergency Alert Network &mdash; Public Safety Grid. Est. 2026.</p>
+</footer>
+</body>
+</html>

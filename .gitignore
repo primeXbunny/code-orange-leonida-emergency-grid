@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Real flag value -- never commit this. Only challenge/.env.example is tracked.
+challenge/.env
+
+# Runtime uploads from the storm-report feature
+challenge/uploads/

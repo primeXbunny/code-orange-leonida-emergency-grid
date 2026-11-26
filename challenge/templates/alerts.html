@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Bulletins — LEAN{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Bulletin History</h1>
+  <table class="bulletin-table">
+    <thead><tr><th>Time</th><th>Level</th><th>Message</th></tr></thead>
+    <tbody>
+      {% for b in bulletins %}
+      <tr><td>{{ b.time }}</td><td class="b-level b-{{ b.level|lower|replace(' ', '-') }}">{{ b.level }}</td><td>{{ b.text }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
