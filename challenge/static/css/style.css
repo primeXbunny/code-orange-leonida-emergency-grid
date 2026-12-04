@@ -187,3 +187,180 @@ body {
 .hint-text { color: var(--dim); font-size: .85rem; margin-top: 1.5rem; }
 
 .grid-footer { text-align: center; padding: 1.5rem; color: var(--dim); font-size: .75rem; border-top: 1px solid rgba(255,255,255,0.05); }
+
+/* =======================================================================
+   GTA VI / Leonida storm-synthwave theme + animations (presentation only)
+   ======================================================================= */
+
+/* Animated storm-dusk backdrop behind every page */
+.storm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: linear-gradient(to bottom,
+    #02101a 0%, #06303a 33%, #0e4a4a 50%, #7a3410 65%, #ff6a00 76%, #02101a 77%);
+}
+
+/* storm clouds / stars flicker across the upper sky */
+.storm-stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 58%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 30% 42%, #ffe6b0, transparent),
+    radial-gradient(1px 1px at 48% 16%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 32%, #ffd9a8, transparent),
+    radial-gradient(1px 1px at 80% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 44%, #ffe6b0, transparent);
+  animation: storm-twinkle 5s ease-in-out infinite;
+}
+@keyframes storm-twinkle { 0%,100%{opacity:.3} 50%{opacity:.85} }
+
+/* ominous striped storm sun / emergency beacon low on the horizon */
+.storm-sun {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 340px; height: 340px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(#ffe9a8 0%, #ffb703 30%, #ff6a00 58%, #ff2d2d 82%, #7a1414 100%);
+  box-shadow: 0 0 120px 40px rgba(255,106,0,0.42), 0 0 60px 10px rgba(255,45,45,0.30);
+  animation: storm-bob 7s ease-in-out infinite;
+}
+.storm-sun::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(to bottom,
+    transparent 0 9px, rgba(2,16,26,0.92) 9px 14px);
+  -webkit-mask: linear-gradient(to bottom, transparent 52%, #000 52%);
+  mask: linear-gradient(to bottom, transparent 52%, #000 52%);
+}
+@keyframes storm-bob {
+  0%,100% { transform: translate(-50%, -50%); }
+  50%     { transform: translate(-50%, -53%); }
+}
+
+/* perspective neon grid floor, scrolling toward the viewer */
+.storm-grid {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 240%; height: 46%;
+  transform: translateX(-50%) perspective(300px) rotateX(70deg);
+  transform-origin: bottom center;
+  background-image:
+    linear-gradient(to bottom, rgba(255,183,3,0.55) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255,106,0,0.45) 1px, transparent 1px);
+  background-size: 100% 42px, 42px 100%;
+  animation: storm-grid-move 1.8s linear infinite;
+}
+@keyframes storm-grid-move {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 42px, 0 0; }
+}
+
+/* faint driving rain over the whole scene */
+.storm-rain {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(104deg,
+    rgba(255,255,255,0.05) 0 1px, transparent 1px 9px);
+  animation: storm-rain-move 0.5s linear infinite;
+  opacity: 0.5;
+}
+@keyframes storm-rain-move {
+  from { background-position: 0 0; }
+  to   { background-position: -40px 120px; }
+}
+
+/* haze to blend horizon + keep text readable over the grid */
+.storm-haze {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(130% 65% at 50% 46%, transparent 38%, rgba(2,16,26,0.55) 100%),
+    linear-gradient(to bottom, rgba(5,27,38,0.15) 0%, rgba(5,27,38,0.1) 55%, rgba(5,27,38,0.82) 100%);
+}
+
+/* content floats above the backdrop */
+.content { position: relative; z-index: 1; }
+
+/* animate the hazard stripe so it reads as a live warning band */
+.hazard-bar {
+  background-size: 51px 100%;
+  animation: hazard-scroll 1.4s linear infinite;
+}
+@keyframes hazard-scroll { from{background-position:0 0} to{background-position:51px 0} }
+
+/* glassy storm cards for interior pages + entrance animation */
+.panel {
+  background: rgba(5,27,38,0.86);
+  border: 1px solid rgba(255,106,0,0.30);
+  border-radius: 14px;
+  padding: 1.7rem 1.9rem;
+  box-shadow: 0 0 34px rgba(255,106,0,0.14), inset 0 0 24px rgba(255,183,3,0.05);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  animation: storm-rise 0.6s cubic-bezier(0.2,0.7,0.2,1) both;
+}
+.hero { animation: storm-rise 0.6s cubic-bezier(0.2,0.7,0.2,1) both; }
+@keyframes storm-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* neon treatment for headings */
+.panel h1, .hero-title {
+  text-shadow: 0 0 12px rgba(255,106,0,0.55), 0 0 26px rgba(255,106,0,0.3);
+}
+.panel h1 { animation: amber-drift 8s linear infinite; }
+@keyframes amber-drift { 0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(-14deg)} }
+
+/* nav underline sweep */
+.grid-nav a { position: relative; transition: color 0.2s ease; }
+.grid-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 2px; background: var(--orange); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.25s ease;
+  box-shadow: 0 0 8px var(--orange);
+}
+.grid-nav a:hover::after { transform: scaleX(1); }
+
+/* the CODE ORANGE badge pulses like a live alert */
+.status-badge { animation: badge-pulse 2.2s ease-in-out infinite; }
+@keyframes badge-pulse {
+  0%,100% { box-shadow: 0 0 0 rgba(255,106,0,0); color: var(--orange); }
+  50%     { box-shadow: 0 0 16px rgba(255,106,0,0.6); color: #ffd9a8; }
+}
+
+/* buttons lift; rows and bulletins glow on hover */
+.btn-grid { transition: all 0.2s ease; }
+.btn-grid:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(255,106,0,0.5); }
+.bulletin-table tbody tr { transition: background 0.2s ease; }
+.bulletin-table tbody tr:hover { background: rgba(255,106,0,0.07); }
+.bulletin-list li { transition: background 0.2s ease, padding-left 0.2s ease; }
+.bulletin-list li:hover { background: rgba(255,106,0,0.06); padding-left: 6px; }
+
+/* the CODE ORANGE bulletin level flashes */
+.b-code-orange { animation: code-orange-flash 1.8s ease-in-out infinite; }
+@keyframes code-orange-flash { 0%,100%{opacity:1} 50%{opacity:.55} }
+
+/* radar screen breathes with an amber glow */
+.radar-screen { animation: radar-glow 4s ease-in-out infinite; }
+@keyframes radar-glow {
+  0%,100% { box-shadow: 0 0 0 rgba(255,183,3,0); }
+  50%     { box-shadow: 0 0 26px rgba(255,183,3,0.18), inset 0 0 20px rgba(255,106,0,0.08); }
+}
+
+/* footer stays legible over the backdrop */
+.grid-footer {
+  color: #9db6bf;
+  text-shadow: 0 1px 6px rgba(2,16,26,0.95);
+  position: relative;
+  z-index: 1;
+}
+
+/* be considerate of motion sensitivity */
+@media (prefers-reduced-motion: reduce) {
+  .storm-stars, .storm-sun, .storm-grid, .storm-rain, .hazard-bar, .panel,
+  .hero, .panel h1, .status-badge, .b-code-orange, .radar-screen { animation: none !important; }
+}
